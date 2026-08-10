@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0">
     <title>Feliz Aniversário! 🎂</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap');
@@ -10,7 +10,7 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -19,8 +19,12 @@
             background-size: 400% 400%;
             animation: bgShift 12s ease infinite;
             font-family: 'Poppins', sans-serif;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: hidden;
             cursor: default;
+            padding: 16px 12px calc(24px + env(safe-area-inset-bottom));
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
 
         @keyframes bgShift {
@@ -169,8 +173,17 @@
             z-index: 2;
             transition: transform 0.3s ease;
             perspective: 1200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            /* usa a altura segura para centralizar verticalmente em devices */
+            min-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+            width: 100%;
+            padding: 8px 0;
         }
         .envelope-wrapper:hover { transform: scale(1.05); }
+
+        .envelope { margin: 0 auto; }
 
         .envelope {
             position: relative;
@@ -516,6 +529,35 @@
             .star { display: none; }
         }
 
+        /* iPhone 8 Plus */
+        @media only screen and (min-width: 400px) and (max-width: 430px) and (min-height: 700px) {
+            body { padding: 12px 10px calc(20px + env(safe-area-inset-bottom)); }
+            .hint { font-size: 1rem; margin-bottom: 12px; }
+            .envelope { width: min(92vw, 360px); height: 184px; }
+            .envelope-flap::before {
+                border-left: 180px solid transparent;
+                border-right: 180px solid transparent;
+                border-top: 108px solid #c97e91;
+            }
+            .envelope-fold-left { border-left-width: 85px; border-top-width: 92px; border-bottom-width: 92px; }
+            .envelope-fold-right { border-right-width: 85px; border-top-width: 92px; border-bottom-width: 92px; }
+            .wax-seal { top: 60px; width: 44px; height: 44px; }
+            .wax-seal::after { font-size: 18px; }
+            .envelope-address { font-size: 0.78rem; bottom: 18px; }
+            .envelope-address .to-label { font-size: 0.56rem; }
+            .letter { width: calc(100% - 24px); }
+            .envelope-wrapper.opened .letter {
+                transform: translate(-50%, -270px) rotate(-0.5deg);
+                max-height: min(72vh, 760px);
+            }
+            .letter-content { padding: 24px 20px 22px; }
+            .letter-content h1 { font-size: 1.8rem; }
+            .letter-content p { font-size: 0.96rem; line-height: 1.45; }
+            .letter-content .signature { font-size: 1.24rem; }
+            .letter-content .footer-hearts { font-size: 1.12rem; }
+            .corner-flower { font-size: 16px; }
+        }
+
         /* Celulares muito pequenos */
         @media (max-width: 370px) {
             body { padding-top: 0; }
@@ -593,8 +635,7 @@
                     <p data-text="Aquela espera me deixava ansioso, porque você se tornou alguém muito especial. No fim, você ganhou um lugar inesquecível no meu coração."></p>
                     <p data-text="Feliz aniversário, minha querida amiga."></p>
                     <hr class="divider">
-                    <p class="signature" data-text="Com todo carinho e amor, De quem te adora 💕"></p>
-                    <div class="footer-hearts" data-text="💖🌷✨🌷💖"></div>
+                    <p class="signature" data-text="Com todo carinho e amor, De quem te adora"></p>
                 </div>
             </div>
         </div>
@@ -607,10 +648,10 @@
     <script>
         // ====== CÉU ESTRELADO ======
         // Reduzir partículas em telas pequenas
-        function isMobile() { return window.innerWidth <= 400; }
+        function isMobile() { return window.innerWidth <= 430; }
 
         function createStars() {
-            const count = isMobile() ? 20 : 50;
+            const count = isMobile() ? 24 : 50;
             for (let i = 0; i < count; i++) {
                 const star = document.createElement('div');
                 star.className = 'star';
@@ -723,7 +764,7 @@
 
         // ====== PÉTALAS DE ROSA ======
         function launchPetals() {
-            const count = isMobile() ? 12 : 25;
+            const count = isMobile() ? 16 : 25;
             for (let i = 0; i < count; i++) {
                 const petal = document.createElement('div');
                 petal.className = 'petal';
@@ -741,7 +782,7 @@
         function launchSparkles() {
             const letter = document.getElementById('letter');
             const rect = letter.getBoundingClientRect();
-            const sparkleCount = isMobile() ? 15 : 30;
+            const sparkleCount = isMobile() ? 18 : 30;
             for (let i = 0; i < sparkleCount; i++) {
                 setTimeout(() => {
                     const sparkle = document.createElement('div');
